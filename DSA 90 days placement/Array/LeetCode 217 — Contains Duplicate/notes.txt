@@ -1,0 +1,98 @@
+LeetCode 217 – Contains Duplicate
+
+Topic: Arrays | Sorting
+
+
+1. PROBLEM STATEMENT
+
+Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.
+
+
+2. APPROACH – SORTING
+
+- Sort the array using Arrays.sort(nums).
+- After sorting, duplicate elements will appear next to each other.
+- Traverse the array from index 0 to nums.length - 2.
+- Compare the current element nums[i] with the next element nums[i + 1].
+- If both elements are equal, a duplicate exists, so return true.
+- If the loop completes without finding equal consecutive elements, return false.
+
+
+3. DRY RUN
+
+Input:
+
+nums = [3, 1, 4, 2, 1]
+
+Step 1: Sort the array.
+
+Before sorting:
+[3, 1, 4, 2, 1]
+
+After sorting:
+[1, 1, 2, 3, 4]
+
+Step 2: Compare consecutive elements.
+
+i = 0:
+nums[0] = 1
+nums[1] = 1
+
+Both elements are equal, so return true.
+
+Output:
+true
+
+
+4. COMPLEXITY ANALYSIS
+
+Time Complexity: O(n log n)
+
+- Sorting the array takes O(n log n) time.
+- The traversal takes O(n) time.
+- Sorting is the dominant operation, so the overall time complexity is O(n log n).
+
+Space Complexity: Depends on Java's sorting implementation.
+
+- The solution sorts the given array, changing its element order.
+- The auxiliary space used internally depends on the sorting implementation.
+
+
+5. KEY INTERVIEW POINTS
+
+1. Why sort the array?
+
+Sorting places equal elements next to each other, making duplicates easier to detect.
+
+2. Why compare nums[i] with nums[i + 1]?
+
+After sorting, duplicate elements will be consecutive, so checking the next element is sufficient.
+
+3. Why does the loop stop at nums.length - 1?
+
+Because the condition accesses nums[i + 1]. If i reached the last index, i + 1 would be outside the array.
+
+4. Why return true immediately when two elements are equal?
+
+Finding even one pair of equal elements is enough to confirm that the array contains a duplicate.
+
+5. Why return false after the loop?
+
+If no consecutive elements are equal in the sorted array, all elements are distinct.
+
+6. What is the time complexity?
+
+O(n log n), because sorting takes O(n log n) and the traversal takes O(n).
+
+7. Does Arrays.sort(nums) modify the original array?
+
+Yes. It sorts the given array, changing the order of its elements.
+
+
+6. CORE LOGIC
+
+Pehle Arrays.sort(nums) se poore array ko sort karo, taaki duplicate elements ek dusre ke paas aa jayein.
+
+Uske baad i = 0 se nums.length - 2 tak traverse karo. Har iteration mein current element nums[i] ko uske next element nums[i + 1] ke saath compare karo.
+
+Agar dono elements equal hain, toh duplicate mil gaya hai, isliye true return karo. Agar poora loop complete ho jata hai aur koi equal consecutive elements nahi milte, toh false return karo.

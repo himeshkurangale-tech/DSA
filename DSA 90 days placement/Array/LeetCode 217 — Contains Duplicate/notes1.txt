@@ -1,0 +1,136 @@
+LeetCode 217 – Contains Duplicate
+
+Topic: Arrays | HashSet
+
+
+1. PROBLEM STATEMENT
+
+Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.
+
+
+2. APPROACH – HASHSET
+
+- Create a HashSet to store the elements encountered during traversal.
+- Traverse the array using an enhanced for loop.
+- For each element, check whether it already exists in the HashSet using set.contains(num).
+- If the element already exists, a duplicate is found, so return true.
+- Otherwise, add the element to the HashSet using set.add(num).
+- If the entire array is traversed without finding a duplicate, return false.
+
+
+3. DRY RUN
+
+Input:
+
+nums = [3, 1, 4, 2, 1]
+
+Step 1: Create an empty HashSet.
+
+set = []
+
+Step 2: Traverse the array.
+
+num = 3
+
+3 is not present in the set.
+Add 3.
+
+set = [3]
+
+
+num = 1
+
+1 is not present in the set.
+Add 1.
+
+set = [3, 1]
+
+
+num = 4
+
+4 is not present in the set.
+Add 4.
+
+set = [3, 1, 4]
+
+
+num = 2
+
+2 is not present in the set.
+Add 2.
+
+set = [3, 1, 4, 2]
+
+
+num = 1
+
+1 is already present in the set.
+
+Duplicate found, so return true.
+
+Output:
+true
+
+
+4. COMPLEXITY ANALYSIS
+
+Time Complexity: O(n) average case
+
+- Traversing the array takes O(n) time.
+- HashSet contains() takes O(1) average time.
+- HashSet add() takes O(1) average time.
+- Therefore, the overall average time complexity is O(n).
+
+Space Complexity: O(n)
+
+- In the worst case, all elements are distinct.
+- The HashSet may store all n elements.
+- Therefore, the space complexity is O(n).
+
+
+5. KEY INTERVIEW POINTS
+
+1. Why use a HashSet?
+
+HashSet stores unique elements and allows efficient searching, insertion, and duplicate detection.
+
+2. Why check set.contains(num) before set.add(num)?
+
+To check whether the current element has already appeared in the array. If it exists, a duplicate is found.
+
+3. What happens if the element is not present in the set?
+
+The element is added to the HashSet using set.add(num).
+
+4. Why return true immediately?
+
+Finding even one repeated element is sufficient to confirm that the array contains duplicates.
+
+5. Why return false after the loop?
+
+If the entire array is traversed without finding an existing element in the HashSet, all elements are distinct.
+
+6. What is the time complexity?
+
+O(n) average case, because HashSet contains() and add() take O(1) average time, and the array is traversed once.
+
+7. What is the space complexity?
+
+O(n), because in the worst case, the HashSet stores all n elements.
+
+8. Does HashSet allow duplicate elements?
+
+No. HashSet stores only unique elements. Adding an existing element does not create another entry.
+
+
+6. CORE LOGIC
+
+Pehle ek empty HashSet create karo, jisme array ke traversed elements store honge.
+
+Uske baad enhanced for loop se poore array ko traverse karo. Har iteration mein current element num ko set.contains(num) se check karo.
+
+Agar element pehle se HashSet mein present hai, toh iska matlab woh element array mein pehle aa chuka hai. Isliye duplicate mil gaya aur true return karo.
+
+Agar element present nahi hai, toh usse set.add(num) ki help se HashSet mein insert karo.
+
+Agar poora loop complete ho jata hai aur koi duplicate nahi milta, toh false return karo.
