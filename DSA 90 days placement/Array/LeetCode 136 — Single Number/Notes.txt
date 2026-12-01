@@ -1,0 +1,90 @@
+LeetCode 136 – Single Number
+
+Topic: Arrays | HashMap | Bit Manipulation
+
+1. PROBLEM STATEMENT
+
+Given a non-empty array of integers nums, every element appears twice except for one element that appears only once.
+
+Find and return the element that appears only once.
+
+2. APPROACH 1 – HASHMAP (FREQUENCY COUNT)
+
+- Create a HashMap to store each number and its frequency.
+- Traverse the array using an enhanced for loop.
+- Check whether the number already exists in the map.
+- If it does not exist, initialize its frequency with 0.
+- Increment its frequency by 1.
+- Traverse the array again.
+- Check whether the frequency of the current number is equal to 1.
+- If yes, return that number.
+- Finally, return -1 if no such number is found.
+
+3. APPROACH 2 – BIT MANIPULATION (XOR)
+
+- Initialize res = 0.
+- Traverse the array using an enhanced for loop.
+- Perform XOR between res and the current number.
+- Store the result back in res.
+- After traversing the entire array, return res.
+
+Why XOR works:
+
+1. a ^ a = 0 – Same numbers cancel each other.
+2. a ^ 0 = a – XOR with zero gives the same number.
+3. XOR is commutative and associative – Order does not matter.
+
+Therefore, all duplicate numbers cancel each other, leaving only the number that appears once.
+
+4. DRY RUN – APPROACH 2
+
+Input: [4, 1, 2, 1, 2]
+
+i       num       res = res ^ num
+Initial  -             0
+0        4             4
+1        1             5
+2        2             7
+3        1             6
+4        2             4
+
+Output: 4
+
+All duplicate numbers cancel each other, leaving 4.
+
+5. COMPLEXITY ANALYSIS
+
+Approach 1 – HashMap:
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+Approach 2 – XOR:
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+6. KEY INTERVIEW POINTS
+
+1. Why use HashMap?
+To store the frequency of every element.
+
+2. Why initialize res = 0?
+Because XOR with 0 leaves the number unchanged.
+
+3. Why does XOR work?
+Duplicate numbers cancel each other because a ^ a = 0.
+
+4. Which approach is better?
+XOR, because it uses O(1) extra space.
+
+5. Why is the answer guaranteed?
+The problem states that every element appears twice except one.
+
+7. CORE LOGIC
+
+Approach 1 – HashMap:
+
+Array ko traverse karke har number ki frequency count karo; phir dobara traverse karke jis number ki frequency 1 hai, use return karo.
+
+Approach 2 – XOR:
+
+res = 0 se start karo aur array ke har element ke saath XOR perform karo; duplicate numbers cancel ho jayenge aur end mein sirf unique number bachega, jise return karo.
