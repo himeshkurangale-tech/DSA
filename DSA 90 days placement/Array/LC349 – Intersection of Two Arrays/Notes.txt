@@ -1,0 +1,118 @@
+# **LeetCode 349 – Intersection of Two Arrays**
+
+**Topic: Arrays | HashSet**
+
+1\. PROBLEM STATEMENT
+
+Given two integer arrays nums1 and nums2, return an array containing their intersection.
+
+Each element in the result must be unique. The result can be returned in any order.
+
+2\. APPROACH – HASHSET (OPTIMIZED)
+
+- Create two HashSets, s1 and s2.
+- Traverse nums1 and insert all elements into s1.
+- Traverse nums2 and insert all elements into s2.
+- Compare the sizes of both sets.
+- Select the smaller set for traversal and the larger set for checking.
+- Create the result array with the size of the smaller set.
+- Traverse the smaller set and check whether each element exists in the larger set.
+- If an element exists in both sets, store it in the result array.
+- Return only the filled portion of the result array using Arrays.copyOf().
+
+3\. DRY RUN
+
+Input:
+
+nums1 = [1, 2, 2, 1]
+
+nums2 = [2, 2]
+
+Step 1: Create HashSets.
+
+s1 = [1, 2]
+
+s2 = [2]
+
+Step 2: Select the smaller set.
+
+smaller = s2 = [2]
+
+larger = s1 = [1, 2]
+
+Step 3: Create result array.
+
+res = new int[1]
+
+Step 4: Traverse the smaller set and check elements.
+
+num = 2
+
+larger.contains(2) = true
+
+Store 2 in the result array.
+
+res = [2]
+
+Step 5: Return the filled portion.
+
+Output:
+
+[2]
+
+4\. COMPLEXITY ANALYSIS
+
+Let n = nums1.length and m = nums2.length.
+
+Time Complexity: O(n + m) average
+
+- Inserting elements into both HashSets takes O(n + m) average time.
+- Traversing the smaller set takes O(min(n, m)).
+- HashSet contains() takes O(1) average time.
+- Therefore, overall time complexity is O(n + m).
+
+Space Complexity: O(n + m)
+
+- Two HashSets store the unique elements from both arrays.
+- The result array requires O(min(n, m)) space.
+- Overall auxiliary space is O(n + m).
+
+5\. KEY INTERVIEW POINTS
+
+1\. Why use HashSet?
+
+HashSet automatically stores only unique elements and provides average O(1) lookup.
+
+2\. Why create two HashSets?
+
+To remove duplicates from both arrays and efficiently find common elements.
+
+3\. Why traverse the smaller set?
+
+It reduces the number of iterations and membership checks.
+
+4\. Why create the result array with smaller.size()?
+
+The intersection cannot contain more unique elements than the smaller set.
+
+5\. Why use Arrays.copyOf(res, k)?
+
+The result array may have unused positions. Arrays.copyOf() returns only the elements actually stored.
+
+6\. Why use larger.contains(num)?
+
+It checks whether the current element of the smaller set is also present in the larger set.
+
+7\. Does the output contain duplicates?
+
+No. Both sets contain unique elements, so every common element is added only once.
+
+6\. CORE LOGIC
+
+Pehle dono arrays ke elements ko alag-alag HashSets mein store karo, taaki duplicate elements remove ho jayein.
+
+Uske baad dono sets ka size compare karo. Jo set chhota hai usse traverse karna hai aur bade set mein elements ki presence check karni hai.
+
+Result array ko smaller set ke size se initialize karo. Agar current element larger set mein present hai, toh usse result array mein store karo aur k increment karo.
+
+Finally, Arrays.copyOf(res, k) se sirf filled elements return karo.
