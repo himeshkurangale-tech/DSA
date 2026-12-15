@@ -1,0 +1,180 @@
+LEETCODE 66 – PLUS ONE
+
+Topic: Arrays | Math | Carry Propagation
+
+
+1. PROBLEM STATEMENT
+
+You are given a large integer represented as an integer array digits, where each element represents one digit of the integer.
+
+Increment the large integer by one and return the resulting array of digits.
+
+Example 1:
+Input: digits = [1, 2, 3]
+Output: [1, 2, 4]
+
+Example 2:
+Input: digits = [9, 9, 9]
+Output: [1, 0, 0, 0]
+
+
+2. APPROACH – RIGHT TO LEFT TRAVERSAL (OPTIMIZED)
+
+- Start traversing the digits array from the last index using digits.length - 1.
+- Check whether the current digit is equal to 9.
+- If the current digit is 9:
+  - Replace it with 0.
+  - Continue traversing towards the left because we need to carry 1 to the previous digit.
+- If the current digit is not 9:
+  - Increment it by 1.
+  - Immediately return the updated digits array because no further carry is required.
+- If the loop completes without returning, it means all digits were 9.
+- Create a new result array with size digits.length + 1.
+- Set the first element of the new array to 1.
+- Remaining elements automatically contain 0 because Java initializes integer arrays with default value 0.
+- Return the new result array.
+
+
+3. DRY RUN
+
+Input:
+digits = [1, 2, 9]
+
+Step 1: Start from the last index.
+
+i = digits.length - 1
+i = 2
+
+Step 2: Check the current digit.
+
+digits[2] = 9
+
+Since the digit is 9, replace it with 0.
+
+digits = [1, 2, 0]
+
+Move towards the left.
+
+Step 3: Check the previous digit.
+
+digits[1] = 2
+
+Since 2 is not equal to 9:
+- Increment it by 1.
+- Return the updated array immediately.
+
+digits = [1, 3, 0]
+
+Output:
+[1, 3, 0]
+
+
+SPECIAL CASE: ALL DIGITS ARE 9
+
+Input:
+digits = [9, 9, 9]
+
+After traversing all elements:
+
+digits = [0, 0, 0]
+
+Since the loop completes without returning, create a new array.
+
+int[] res = new int[digits.length + 1];
+res[0] = 1;
+
+New array:
+res = [1, 0, 0, 0]
+
+Output:
+[1, 0, 0, 0]
+
+
+4. JAVA CODE
+
+class Solution {
+    public int[] plusOne(int[] digits) {
+
+        for(int i = digits.length - 1; i >= 0; i = i - 1) {
+
+            if(digits[i] == 9) {
+                digits[i] = 0;
+            } else {
+                digits[i] = digits[i] + 1;
+                return digits;
+            }
+        }
+
+        int[] res = new int[digits.length + 1];
+        res[0] = 1;
+
+        return res;
+    }
+}
+
+
+5. COMPLEXITY ANALYSIS
+
+Let n = digits.length.
+
+Time Complexity: O(n)
+
+- In the best case, the last digit is less than 9, so only one iteration is required: O(1).
+- In the worst case, all digits are 9, so the entire array is traversed: O(n).
+- Creating the new array in the special case takes O(n).
+
+Therefore, overall time complexity is O(n).
+
+Space Complexity: O(1) auxiliary space
+
+- The original array is modified directly.
+- No additional data structure is used during traversal.
+- In the special case, a new array of size n + 1 is created, requiring O(n) space.
+
+Therefore, auxiliary space is O(1) normally and O(n) in the all-9s case.
+
+
+6. KEY INTERVIEW POINTS
+
+1. Why start traversal from the right?
+Because addition starts from the least significant digit (rightmost digit).
+
+2. Why check digits[i] == 9?
+Because adding 1 to 9 produces 10, so the current digit becomes 0 and carry moves to the left.
+
+3. Why replace 9 with 0?
+Because when 1 is added to 9, the current position becomes 0 and 1 is carried to the previous position.
+
+4. Why return immediately when the digit is not 9?
+Because incrementing a digit less than 9 does not generate a carry. Therefore, no further elements need to be modified.
+
+5. Why create a new array?
+When all digits are 9, the result requires one additional digit. Java arrays have a fixed size, so we create a new array.
+
+6. Why set res[0] = 1?
+Because when all digits are 9, adding 1 produces a number with a new leading digit 1.
+
+7. Why don't we manually initialize the remaining elements?
+Java automatically initializes integer array elements to 0.
+
+8. Does this solution modify the original array?
+Yes. It modifies the original array directly unless all digits are 9, in which case it returns a new array.
+
+9. What happens if the input is [9]?
+A new array of size 2 is created, producing [1, 0].
+
+10. What is the main concept used?
+Right-to-left traversal with carry propagation.
+
+
+7. CORE LOGIC
+
+Last index se traversal start karo using digits.length - 1.
+
+Agar current digit 9 hai, toh usko 0 bana do aur pichhle element par move karo, kyunki carry ko left side propagate karna hai.
+
+Agar current digit 9 nahi hai, toh usme 1 add karo aur immediately updated array return kar do, kyunki ab carry ki zarurat nahi hai.
+
+Agar loop complete ho jaata hai, iska matlab saare digits 9 the. Is case mein digits.length + 1 size ka new array banao, first index par 1 store karo aur remaining elements automatically 0 rahenge.
+
+Finally, new array return karo.

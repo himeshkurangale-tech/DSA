@@ -1,0 +1,211 @@
+LEETCODE 350 – INTERSECTION OF TWO ARRAYS II
+
+Topic: Arrays | Sorting | Two Pointers
+
+1. PROBLEM STATEMENT
+
+Given two integer arrays nums1 and nums2, return an array containing their intersection.
+
+Each element in the result must appear as many times as it shows in both arrays. The result can be returned in any order.
+
+2. APPROACH – SORTING + TWO POINTERS (OPTIMIZED)
+
+- Compare the lengths of both arrays.
+- If nums1 is larger than nums2, swap them using recursion so that nums1 is always the smaller array.
+- Sort both arrays using Arrays.sort().
+- Initialize two pointers:
+  - i = 0 to traverse nums1.
+  - j = 0 to traverse nums2.
+- Create a result array with the size of the smaller array.
+- Traverse both arrays using a while loop until either pointer reaches the end of its respective array.
+- Compare nums1[i] and nums2[j].
+- If both elements are equal:
+  - Store the matching element in the result array.
+  - Increment k.
+  - Move both pointers forward.
+- If nums1[i] is greater than nums2[j], move pointer j forward.
+- If nums1[i] is smaller than nums2[j], move pointer i forward.
+- Return only the filled portion of the result array using Arrays.copyOfRange().
+
+3. DRY RUN
+
+Input:
+
+nums1 = [4, 9, 5, 4]
+nums2 = [9, 4, 9, 8, 4]
+
+Step 1: Select the smaller array.
+
+nums1 = [4, 9, 5, 4]
+nums2 = [9, 4, 9, 8, 4]
+
+nums1 is smaller, so keep nums1 as the smaller array.
+
+Step 2: Sort both arrays.
+
+nums1 = [4, 4, 5, 9]
+nums2 = [4, 4, 8, 9, 9]
+
+Step 3: Initialize pointers and result array.
+
+i = 0
+j = 0
+k = 0
+
+res = new int[4]
+
+Step 4: Traverse both arrays and compare elements.
+
+Initially:
+
+nums1[i] = 4
+nums2[j] = 4
+
+Both elements are equal.
+
+Store 4 in result.
+Move both pointers forward.
+
+i = 1
+j = 1
+res = [4, 0, 0, 0]
+
+Next:
+
+nums1[i] = 4
+nums2[j] = 4
+
+Both elements are equal.
+
+Store 4 in result.
+Move both pointers forward.
+
+i = 2
+j = 2
+res = [4, 4, 0, 0]
+
+Next:
+
+nums1[i] = 5
+nums2[j] = 8
+
+nums1[i] is smaller than nums2[j].
+
+Move pointer i forward.
+
+i = 3
+j = 2
+
+Next:
+
+nums1[i] = 9
+nums2[j] = 8
+
+nums1[i] is greater than nums2[j].
+
+Move pointer j forward.
+
+i = 3
+j = 3
+
+Next:
+
+nums1[i] = 9
+nums2[j] = 9
+
+Both elements are equal.
+
+Store 9 in result.
+Move both pointers forward.
+
+i = 4
+j = 4
+res = [4, 4, 9, 0]
+
+Now i reaches nums1.length, so the while loop terminates.
+
+Step 5: Return the filled portion.
+
+Arrays.copyOfRange(res, 0, k);
+
+Output:
+
+[4, 4, 9]
+
+4. COMPLEXITY ANALYSIS
+
+Let n = nums1.length and m = nums2.length.
+
+Time Complexity: O(n log n + m log m)
+
+- Finding the smaller array takes O(1).
+- Sorting nums1 takes O(n log n).
+- Sorting nums2 takes O(m log m).
+- Two-pointer traversal takes O(n + m).
+- Therefore, overall time complexity is O(n log n + m log m).
+
+Space Complexity:
+
+- Result array requires O(min(n, m)) space.
+- Sorting may require additional space depending on the sorting implementation.
+- No additional HashMap or HashSet is required.
+
+5. KEY INTERVIEW POINTS
+
+1. Why sort both arrays?
+
+Sorting places elements in increasing order, allowing us to compare elements systematically using two pointers.
+
+2. Why use two pointers?
+
+Two pointers help traverse both sorted arrays simultaneously without using nested loops.
+
+3. Why select the smaller array?
+
+The intersection cannot contain more elements than the smaller array. Therefore, the result array can be initialized using the smaller array's length.
+
+4. Why move both pointers when elements are equal?
+
+Because one occurrence from each array has been matched and used. Moving both pointers ensures that the same occurrence is not reused.
+
+5. Why move pointer i when nums1[i] < nums2[j]?
+
+Because both arrays are sorted. The current nums1 element is smaller, so it cannot match the current or any future element in nums2.
+
+6. Why move pointer j when nums1[i] > nums2[j]?
+
+Because the current nums2 element is smaller and cannot match the current or any future element in nums1.
+
+7. Why use while(i < nums1.length && j < nums2.length)?
+
+To ensure that both pointers remain within their respective array boundaries. The traversal stops when either array is completely traversed.
+
+8. Why create the result array with nums1.length?
+
+Because nums1 is guaranteed to be the smaller array, and the intersection cannot contain more elements than nums1.
+
+9. Why use Arrays.copyOfRange(res, 0, k)?
+
+The result array may contain unused positions. Arrays.copyOfRange() returns only the elements actually stored.
+
+10. Can the output contain duplicates?
+
+Yes. Unlike LC349, LC350 allows duplicates. Since both arrays are sorted, matching occurrences are added one by one.
+
+6. CORE LOGIC
+
+Pehle dono arrays ki length compare karo aur chhote array ko nums1 rakho, taaki result array ko smaller array ke size se initialize kar sakein.
+
+Uske baad dono arrays ko Arrays.sort() se sort karo.
+
+Ab do pointers initialize karo: i = 0, jo nums1 ko traverse karega, aur j = 0, jo nums2 ko traverse karega.
+
+Jab tak dono pointers apni respective arrays ki length ke andar hain, tab tak elements compare karo.
+
+Agar nums1[i] aur nums2[j] equal hain, toh us element ko result array mein store karo, k increment karo aur dono pointers ko aage move karo.
+
+Agar nums1[i] bada hai nums2[j] se, toh j ko increment karo.
+
+Agar nums1[i] chhota hai nums2[j] se, toh i ko increment karo.
+
+Finally, Arrays.copyOfRange(res, 0, k) se sirf filled elements return karo.

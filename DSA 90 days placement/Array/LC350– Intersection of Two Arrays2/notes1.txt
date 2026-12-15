@@ -1,0 +1,167 @@
+LEETCODE 350 – INTERSECTION OF TWO ARRAYS II
+
+Topic: Arrays | HashMap | Frequency Counting
+
+1. PROBLEM STATEMENT
+
+Given two integer arrays nums1 and nums2, return an array containing their intersection.
+
+Each element in the result must appear as many times as it shows in both arrays. The result can be returned in any order.
+
+2. APPROACH – HASHMAP (OPTIMIZED)
+
+- Compare the lengths of both arrays.
+- If nums1 is larger than nums2, swap them using recursion so that nums1 is always the smaller array.
+- Create a HashMap to store the frequency of elements from nums1.
+- Traverse nums1 and insert each element with its frequency.
+- Create a result array with the size of the smaller array.
+- Traverse nums2 and check the frequency of each element in the HashMap.
+- If the element has a frequency greater than zero:
+  - Store the element in the result array.
+  - Increment k.
+  - Decrease its frequency in the HashMap by one.
+- If the frequency is zero or the element is absent, skip it.
+- Return only the filled portion of the result array using Arrays.copyOfRange().
+
+3. DRY RUN
+
+Input:
+
+nums1 = [4, 9, 5, 4]
+nums2 = [9, 4, 9, 8, 4]
+
+Step 1: Select the smaller array.
+
+nums1 = [4, 9, 5, 4]
+nums2 = [9, 4, 9, 8, 4]
+
+nums1 is smaller, so use it to create the frequency map.
+
+Step 2: Create HashMap.
+
+Traverse nums1 and count the frequency of each element.
+
+map = {
+    4 = 2,
+    9 = 1,
+    5 = 1
+}
+
+Step 3: Create result array.
+
+res = new int[4]
+k = 0
+
+Step 4: Traverse nums2 and check frequencies.
+
+num = 9
+Frequency = 1
+Store 9 in result.
+Decrease frequency to 0.
+
+num = 4
+Frequency = 2
+Store 4 in result.
+Decrease frequency to 1.
+
+num = 9
+Frequency = 0
+Skip.
+
+num = 8
+Element not present in map.
+Skip.
+
+num = 4
+Frequency = 1
+Store 4 in result.
+Decrease frequency to 0.
+
+After traversal:
+
+res = [9, 4, 4, 0]
+k = 3
+
+Step 5: Return the filled portion.
+
+Arrays.copyOfRange(res, 0, k);
+
+Output:
+
+[9, 4, 4]
+
+4. COMPLEXITY ANALYSIS
+
+Let n = nums1.length and m = nums2.length.
+
+Time Complexity: O(n + m) expected
+
+- Finding the smaller array takes O(1).
+- Building the frequency map takes O(min(n, m)) expected time.
+- Traversing the larger array takes O(max(n, m)) expected time.
+- HashMap get and put operations take O(1) expected time.
+- Therefore, overall time complexity is O(n + m).
+
+Space Complexity: O(min(n, m)) auxiliary space
+
+- HashMap stores frequencies of elements from the smaller array.
+- The result array requires O(min(n, m)) space.
+- Overall auxiliary space, including the result array, is O(min(n, m)).
+
+5. KEY INTERVIEW POINTS
+
+1. Why use HashMap instead of HashSet?
+
+HashSet stores only unique elements, whereas HashMap stores elements along with their frequencies. LC350 requires duplicate elements to be preserved.
+
+2. Why store frequencies?
+
+To track how many occurrences of each element are available for matching.
+
+3. Why select the smaller array?
+
+To reduce HashMap storage and auxiliary space.
+
+4. Why traverse the larger array?
+
+We build the frequency map using the smaller array and check each element of the larger array against it.
+
+5. Why check count == 0?
+
+If the frequency is zero, no more occurrences of that element are available for matching.
+
+6. Why decrease the frequency after a match?
+
+To ensure that each occurrence from the smaller array is used only once.
+
+7. Why create the result array with nums1.length?
+
+Because the intersection cannot contain more elements than the smaller input array.
+
+8. Why use Arrays.copyOfRange(res, 0, k)?
+
+The result array may contain unused positions. Arrays.copyOfRange() returns only the elements actually stored.
+
+9. Can the output contain duplicates?
+
+Yes. Unlike LC349, LC350 allows duplicates. However, the frequency of each element in the result cannot exceed its frequency in either input array.
+
+10. What is the maximum frequency of an element in the result?
+
+The minimum frequency of that element across both arrays.
+
+Frequency(result) = min(freq(nums1), freq(nums2))
+
+6. CORE LOGIC
+
+Pehle dono arrays ki length compare karo aur chhote array ko nums1 rakho, taaki HashMap mein kam elements store karne padein.
+
+Uske baad nums1 traverse karke HashMap mein har element ki frequency store karo.
+
+Ab nums2 traverse karo aur current element ki frequency HashMap se check karo.
+
+Agar element ki frequency zero se greater hai, toh usse result array mein store karo, k increment karo aur HashMap mein uski frequency 1 se decrease karo.
+
+Agar frequency zero hai ya element map mein present nahi hai, toh us element ko skip karo.
+
+Finally, Arrays.copyOfRange(res, 0, k) se sirf filled elements return karo.
