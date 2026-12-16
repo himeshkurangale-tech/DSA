@@ -1,0 +1,243 @@
+LEETCODE 283 – MOVE ZEROES
+
+Topic: Arrays | Two Pointers | In-place Modification
+
+
+1. PROBLEM STATEMENT
+
+Given an integer array nums, move all 0's to the end of the array while maintaining the relative order of all non-zero elements.
+
+The modification must be done in-place without creating a copy of the array.
+
+Example:
+
+Input:
+nums = [0, 1, 0, 3, 12]
+
+Output:
+[1, 3, 12, 0, 0]
+
+
+2. APPROACH – TWO POINTERS (OPTIMIZED)
+
+- Initialize two pointers:
+  - i = 0 to traverse the entire array.
+  - j = 0 to track the position where the next non-zero element should be placed.
+
+- Traverse the array using a for loop.
+- Check whether nums[i] != 0.
+- If the current element is non-zero:
+  - Check whether i != j to avoid unnecessary self-assignment.
+  - If both positions are different, assign nums[i] to nums[j].
+  - Increment j.
+- Continue until the entire array is traversed.
+- After the first traversal, all non-zero elements are placed at the beginning of the array.
+- Use a while loop to fill all remaining positions with zeroes.
+- Continue until j reaches nums.length.
+
+
+3. DRY RUN
+
+Input:
+
+nums = [0, 1, 0, 3, 12]
+
+Step 1: Initialize pointers.
+
+i = 0
+j = 0
+
+Step 2: Traverse the array and check for non-zero elements.
+
+Initially:
+
+nums[i] = 0
+
+Current element is zero, so skip it.
+
+i = 0
+j = 0
+
+Next:
+
+nums[i] = 1
+
+Current element is non-zero.
+
+Since i != j, place nums[i] at nums[j].
+
+nums[0] = 1
+j = 1
+
+Array:
+[1, 1, 0, 3, 12]
+
+Next:
+
+nums[i] = 0
+
+Current element is zero, so skip it.
+
+j = 1
+
+Next:
+
+nums[i] = 3
+
+Current element is non-zero.
+
+Since i != j, place nums[i] at nums[j].
+
+nums[1] = 3
+j = 2
+
+Array:
+[1, 3, 0, 3, 12]
+
+Next:
+
+nums[i] = 12
+
+Current element is non-zero.
+
+Since i != j, place nums[i] at nums[j].
+
+nums[2] = 12
+j = 3
+
+Array:
+[1, 3, 12, 3, 12]
+
+Now the first traversal is complete.
+
+Step 3: Fill the remaining positions with zeroes.
+
+At this point:
+
+j = 3
+
+Use a while loop:
+
+while (j < nums.length)
+
+First iteration:
+
+nums[3] = 0
+j = 4
+
+Array:
+[1, 3, 12, 0, 12]
+
+Second iteration:
+
+nums[4] = 0
+j = 5
+
+Array:
+[1, 3, 12, 0, 0]
+
+Now j == nums.length, so the while loop terminates.
+
+Output:
+
+[1, 3, 12, 0, 0]
+
+
+4. JAVA CODE
+
+class Solution {
+    public void moveZeroes(int[] nums) {
+
+        int j = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+
+            if (nums[i] != 0) {
+
+                if (i != j) {
+                    nums[j] = nums[i];
+                }
+
+                j++;
+            }
+        }
+
+        while (j < nums.length) {
+            nums[j] = 0;
+            j++;
+        }
+    }
+}
+
+
+5. COMPLEXITY ANALYSIS
+
+Let n = nums.length.
+
+Time Complexity: O(n)
+
+- First traversal takes O(n).
+- Filling the remaining positions with zeroes takes at most O(n).
+- Therefore, overall time complexity is O(n).
+
+Space Complexity: O(1)
+
+- Only two pointers are used.
+- No additional array or data structure is created.
+- Modification is performed directly in the original array.
+
+
+6. KEY INTERVIEW POINTS
+
+1. Why use two pointers?
+
+To separate array traversal from the position where the next non-zero element should be placed.
+
+2. What is the responsibility of pointer i?
+
+Pointer i traverses the entire array and checks every element.
+
+3. What is the responsibility of pointer j?
+
+Pointer j tracks the next available position for a non-zero element.
+
+4. Why increment j only when nums[i] != 0?
+
+Because j should move forward only when a non-zero element is found and placed at its correct position.
+
+5. Why check i != j before assignment?
+
+When both pointers refer to the same index, the element is already at its correct position. Avoiding the assignment saves an unnecessary operation.
+
+6. Why use a second while loop?
+
+After placing all non-zero elements at the beginning, the remaining positions must be filled with zeroes.
+
+7. Why use j < nums.length?
+
+To ensure that zeroes are placed only within the valid array boundaries.
+
+8. Why is the relative order maintained?
+
+Because pointer i traverses the original array from left to right and places non-zero elements in the same order.
+
+9. Can we solve this problem without creating another array?
+
+Yes. We modify the original array directly using two pointers, satisfying the in-place requirement.
+
+10. What is the purpose of the i != j condition?
+
+It avoids unnecessary self-assignment and minimizes write operations.
+
+
+7. CORE LOGIC
+
+Array ko left se right traverse karo. i har element check karega, aur j next non-zero element ki correct position track karega.
+
+Jab bhi non-zero element mile, use j position par place karo. Agar i == j hai, toh assignment skip karo kyunki element already correct position par hai.
+
+Har non-zero element place hone ke baad j aage badhao.
+
+Traversal complete hone par j ke baad ki saari positions zero se fill kar do.
+
+Result: Non-zero elements ka original order maintain rahega aur saare zeroes end mein aa jayenge.
